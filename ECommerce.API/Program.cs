@@ -1,6 +1,8 @@
 using ECommerce.API.Extensions;
-using ECommerce.Domain.Contracts;
+using ECommerce.Application;
+using ECommerce.Application.Profiles;
 using ECommerce.Infrastructure;
+using Microsoft.Extensions.FileProviders;
 
 namespace ECommerce.API
 {
@@ -10,40 +12,33 @@ namespace ECommerce.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
             builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
-            //
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
 
-            //
-
-            //
-
-            //
             builder.Services.AddInfrastructureServices(builder.Configuration);
+            builder.Services.AddApplicationServices();
 
-
-
+            builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
 
             var app = builder.Build();
 
             await app.SeedAndMigrateDataAsync();
 
-
-
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
+            app.UseStaticFiles(new StaticFileOptions()
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath = "/Files"
+            });
+
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
-
             app.MapControllers();
 
             app.Run();

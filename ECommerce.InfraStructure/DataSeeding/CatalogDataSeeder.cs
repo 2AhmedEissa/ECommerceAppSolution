@@ -14,7 +14,7 @@ namespace ECommerce.Infrastructure.DataSeeding
         {
             try
             {
-                var pendingMigrations = await _dbContext.Database.GetAppliedMigrationsAsync();
+                var pendingMigrations = await _dbContext.Database.GetPendingMigrationsAsync();
                 if (pendingMigrations.Any()) await _dbContext.Database.MigrateAsync();
                 //Seeding
                 var seedRoot = Path.Combine(AppContext.BaseDirectory, "DataSeed");
