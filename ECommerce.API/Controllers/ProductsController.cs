@@ -7,7 +7,7 @@ namespace ECommerce.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductsController : ControllerBase
+    public class ProductsController : ApiBaseController
     {
         private readonly IProductService _productService;
 
@@ -17,35 +17,39 @@ namespace ECommerce.API.Controllers
         }
         #region Get All Products
         [HttpGet]
-        public async Task<ActionResult<Result<IReadOnlyList<ProductDto>>>> GetAlProducts(CancellationToken ct)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParameters queryParameters, CancellationToken ct)
         {
-            var result = await _productService.GetAllProductsAsync(ct);
-            return Ok(result);
+            var result = await _productService.GetAllProductsAsync(queryParameters);
+            return ToActionResult(result);
         }
         #endregion
 
         #region Get Product By Id
         [HttpGet("{id}")]
-        public async Task<ActionResult<Result<ProductDto>>> GetProduct(int id, CancellationToken ct)
+        [ProducesResponseType(typeof(ProductDto), 200)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+
+
+        public async Task<ActionResult<ProductDto>> GetProduct(int id, CancellationToken ct)
         {
             var result = await _productService.GetProductByIdAsync(id, ct);
-            return Ok(result);
+            return ToActionResult<ProductDto>(result);
         }
         #endregion
 
         #region Get All Types
         [HttpGet("types")]
-        public async Task<ActionResult<Result<IReadOnlyList<TypeDto>>>> GetAllTypes(CancellationToken ct)
+        public async Task<ActionResult<IReadOnlyList<TypeDto>>> GetAllTypes(CancellationToken ct)
         {
-            return Ok(await _productService.GetAllTypesAsync(ct));
+            return ToActionResult(await _productService.GetAllTypesAsync(ct));
         }
         #endregion
 
         #region Get All Brands 
         [HttpGet("brands")]
-        public async Task<ActionResult<Result<IReadOnlyList<BrandDto>>>> GetAllBrands(CancellationToken ct)
+        public async Task<ActionResult<IReadOnlyList<BrandDto>>> GetAllBrands(CancellationToken ct)
         {
-            return Ok(await _productService.GetAllBrandsAsync(ct));
+            return ToActionResult(await _productService.GetAllBrandsAsync(ct));
         }
         #endregion
     }
