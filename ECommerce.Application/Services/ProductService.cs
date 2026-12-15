@@ -2,6 +2,7 @@
 using ECommerce.Application.Common;
 using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOS.Products;
+using ECommerce.Application.Specifications;
 using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Enitites.Products;
 
@@ -17,15 +18,23 @@ namespace ECommerce.Application.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(CancellationToken ct = default)
+        public async Task<Result<PaginatedResult<ProductDto>>> GetAllProductsAsync(ProductQueryParameters queryParameters, CancellationToken ct = default)
         {
-            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(ct);
+            var specs = new ProductWithTypeAndBrandSpecs(queryParameters);
 
-            return Result<IReadOnlyList<ProductDto>>.Ok(_mapper.Map<IReadOnlyList<ProductDto>>(products));
+            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(specs, ct);
+
+            var mappedProducts = _mapper.Map<IReadOnlyList<ProductDto>>(products);
+
+            var countOfAllProducts = await _unitOfWork.GetRepository<Product, int>().CountAsync(new ProductCountSpecification(queryParameters), ct);
+            var result = new PaginatedResult<ProductDto>(queryParameters.PageIndex, queryParameters.PageSize, countOfAllProducts, mappedProducts);
+
+            return Result<PaginatedResult<ProductDto>>.Ok(result);
         }
         public async Task<Result<ProductDto>> GetProductByIdAsync(int id, CancellationToken ct = default)
         {
-            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(id, ct);
+            var specs = new ProductWithTypeAndBrandSpecs(id);
+            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(specs, id, ct);
 
             if (product is null) return Result<ProductDto>.Fail(Error.NotFound());
 
