@@ -1,5 +1,5 @@
-﻿using ECommerce.Application.Contracts;
-using ECommerce.Application.Services;
+﻿using ECommerce.Application.AppServices.Contracts;
+using ECommerce.Application.AppServices.Services;
 using Microsoft.Extensions.DependencyInjection;
 
 
@@ -11,6 +11,7 @@ namespace ECommerce.Application
         {
             services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegistration).Assembly);
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IBasketService, BasketService>();
 
             return services;
         }

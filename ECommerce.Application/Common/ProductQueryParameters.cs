@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-
-namespace ECommerce.Application.Common
+﻿namespace ECommerce.Application.Common
 {
     public class ProductQueryParameters
     {
@@ -11,7 +9,7 @@ namespace ECommerce.Application.Common
         public int PageIndex { get; set; } = 1;
         private const int defaultPageSize = 5;
         private const int maxPageSize = 10;
-        public int pageSize;
+        public int pageSize = defaultPageSize;
         public int PageSize
         {
             get => pageSize;
