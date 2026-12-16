@@ -1,5 +1,5 @@
-﻿using ECommerce.Application.Common;
-using ECommerce.Application.Contracts;
+﻿using ECommerce.Application.AppServices.Contracts;
+using ECommerce.Application.Common;
 using ECommerce.Application.DTOS.Products;
 using Microsoft.AspNetCore.Mvc;
 

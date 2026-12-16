@@ -14,7 +14,6 @@ namespace ECommerce.Application.Specifications
             {
                 query = spec.IncludeExpressions.Aggregate(query, (current, include) => current.Include(include));
             }
-
             if (spec.Criteria is not null)
             {
                 query = query.Where(spec.Criteria);

@@ -1,7 +1,7 @@
 ﻿using ECommerce.Application.Common;
 using ECommerce.Application.DTOS.Products;
 
-namespace ECommerce.Application.Contracts
+namespace ECommerce.Application.AppServices.Contracts
 {
     public interface IProductService
     {

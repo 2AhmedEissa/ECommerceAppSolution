@@ -1,12 +1,12 @@
 ﻿using AutoMapper;
+using ECommerce.Application.AppServices.Contracts;
 using ECommerce.Application.Common;
-using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOS.Products;
 using ECommerce.Application.Specifications;
 using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Enitites.Products;
 
-namespace ECommerce.Application.Services
+namespace ECommerce.Application.AppServices.Services
 {
     internal class ProductService : IProductService
     {
