@@ -36,6 +36,5 @@ namespace ECommerce.Application.Specifications
             Take = pageSize;
             Skip = (pageIndex - 1) * pageSize;
         }
-
     }
 }

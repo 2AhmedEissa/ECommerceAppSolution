@@ -17,6 +17,7 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpGet("{id}")]
+        //[Cache]
         public async Task<ActionResult<BasketDto>> GetBasket(string id, CancellationToken ct)
         {
             var result = await _basketService.GetBasketAsync(id, ct);
