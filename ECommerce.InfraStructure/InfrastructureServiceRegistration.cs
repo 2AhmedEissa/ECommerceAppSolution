@@ -2,6 +2,7 @@
 using ECommerce.Domain.Contracts;
 using ECommerce.Infrastructure.Data;
 using ECommerce.Infrastructure.DataSeeding;
+using ECommerce.Infrastructure.Identity.Data;
 using ECommerce.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -18,8 +19,14 @@ namespace ECommerce.Infrastructure
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
             });
+            services.AddDbContext<StoreIdentityDbContext>(options =>
+            {
+                options.UseSqlServer(configuration.GetConnectionString("IdentityConnection"));
+            });
 
-            services.AddScoped<IDataSeeder, CatalogDataSeeder>();
+            services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("Catalog");
+            services.AddKeyedScoped<IDataSeeder, IdentityDataSeeder>("Identity");
+
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             services.AddSingleton<IConnectionMultiplexer>(config =>
@@ -28,7 +35,8 @@ namespace ECommerce.Infrastructure
             });
 
             services.AddScoped<IBasketRepository, BasketRepository>();
-            
+            services.AddScoped<ICacheRepository, CacheRepository>();
+
             return services;
         }
     }

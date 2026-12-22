@@ -2,6 +2,9 @@ using ECommerce.API.Extensions;
 using ECommerce.Application;
 using ECommerce.Application.Profiles;
 using ECommerce.Infrastructure;
+using ECommerce.Infrastructure.Identity.Data;
+using ECommerce.Infrastructure.Identity.Enitites;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.FileProviders;
 
 namespace ECommerce.API
@@ -21,6 +24,22 @@ namespace ECommerce.API
 
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
 
+            //builder.Services.AddIdentity<ApplicationUser, IdentityRole>();
+
+            builder.Services.AddIdentityCore<ApplicationUser>()
+                            .AddRoles<IdentityRole>()
+                            .AddEntityFrameworkStores<StoreIdentityDbContext>();
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowReactApp", policy =>
+                {
+                    policy.WithOrigins("http://localhost:5173")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
+
             var app = builder.Build();
 
             await app.SeedAndMigrateDataAsync();
@@ -38,6 +57,9 @@ namespace ECommerce.API
             });
 
             app.UseHttpsRedirection();
+
+            app.UseCors("AllowReactApp");
+
             app.UseAuthorization();
             app.MapControllers();
 
@@ -45,4 +67,3 @@ namespace ECommerce.API
         }
     }
 }
-

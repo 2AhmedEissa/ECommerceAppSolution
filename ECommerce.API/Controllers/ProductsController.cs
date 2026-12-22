@@ -1,4 +1,5 @@
-﻿using ECommerce.Application.AppServices.Contracts;
+﻿using ECommerce.API.Attributes;
+using ECommerce.Application.AppServices.Contracts;
 using ECommerce.Application.Common;
 using ECommerce.Application.DTOS.Products;
 using Microsoft.AspNetCore.Mvc;
@@ -17,6 +18,7 @@ namespace ECommerce.API.Controllers
         }
         #region Get All Products
         [HttpGet]
+        [RedisCache(90)]
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParameters queryParameters, CancellationToken ct)
         {
             var result = await _productService.GetAllProductsAsync(queryParameters);
